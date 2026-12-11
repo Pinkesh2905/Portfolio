@@ -304,7 +304,7 @@ function wireTracks() {
       wrap.classList.toggle('scrollable', max > 4);
     };
     t.addEventListener('scroll', () => { sync(); if (peek) hidePeek(true); }, { passive: true });
-    sync();
+    requestAnimationFrame(sync); // measure with the next frame's layout, not a separate one right after rendering
   });
 }
 

@@ -92,21 +92,32 @@ export function glanceHTML({ icon, brand, ext }) {
 }
 
 let bg = { light() {}, run() {} };
+let startBg = null; // sets the background up the first time it is asked to run, after the hero has shown
+let lightAt = null;
 /** Animates (true) or pauses (false) the hero background, e.g. while a full-screen overlay covers it. */
-export const heroBackground = (on) => bg.run(on);
+export const heroBackground = (on) => {
+  if (on && startBg) { startBg(); startBg = null; }
+  bg.run(on);
+};
 
 /** Starts the hero's background and layout. Call once, after the hero is in the DOM. */
 export function wireHero() {
   const hero = document.querySelector('.hero');
   if (!hero) return;
   const img = hero.querySelector('.hero-me img');
-  bg = startHeroBg(hero.querySelector('#hero-canvas'));
+  // The WebGL light is built on its first run (about a second after the page shows), not during the
+  // first render, so compiling it does not hold up the words and portrait. The CSS glow shows until then.
+  startBg = () => {
+    bg = startHeroBg(hero.querySelector('#hero-canvas'));
+    if (lightAt) bg.light(...lightAt);
+  };
   const layout = () => {
     const hr = hero.getBoundingClientRect();
     const ir = img.getBoundingClientRect();
     if (hr.height && ir.height) {
       // the light sits just behind the head
-      bg.light((ir.left + ir.width * 0.55 - hr.left) / hr.width, 1 - (ir.top + ir.height * 0.24 - hr.top) / hr.height);
+      lightAt = [(ir.left + ir.width * 0.55 - hr.left) / hr.width, 1 - (ir.top + ir.height * 0.24 - hr.top) / hr.height];
+      bg.light(...lightAt);
     }
   };
   addEventListener('resize', layout);

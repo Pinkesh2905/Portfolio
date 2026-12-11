@@ -97,6 +97,7 @@ export function refreshMotion() {
 
 /* ── per-frame scroll effects ── */
 let topBar = null;
+let spBar = null; // the thin progress line at the top; moved with transform so the rest of the page is not restyled
 function tick() {
   const y = lenis ? lenis.animatedScroll : scrollY;
   const raw = lenis ? lenis.velocity : y - (last.y < 0 ? y : last.y);
@@ -107,7 +108,13 @@ function tick() {
   const top = topBar || (topBar = document.querySelector('.top'));
 
   if (moved) {
-    document.documentElement.style.setProperty('--sp', clamp(y / geo.docMax, 0, 1).toFixed(4));
+    if (!spBar) {
+      spBar = document.createElement('div');
+      spBar.className = 'sp-bar';
+      spBar.setAttribute('aria-hidden', 'true');
+      document.body.appendChild(spBar);
+    }
+    spBar.style.transform = `scaleX(${clamp(y / geo.docMax, 0, 1).toFixed(4)})`;
     top?.classList.toggle('solid', y > 24);
 
     if (geo.hero && !reduce() && y < geo.heroH * 1.2) geo.hero.style.setProperty('--p', clamp(y / geo.heroH, 0, 1).toFixed(4));

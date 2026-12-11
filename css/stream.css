@@ -1,6 +1,20 @@
 /* Streaming-style home page. Dark, cinematic, one accent colour.
    Type: Archivo (variable width + weight); condensed heavy caps for titles. */
 
+/* Fonts, served from this site. Same files and ranges Google Fonts serves for these families. */
+@font-face { font-family: "Archivo"; font-style: normal; font-weight: 400 900; font-stretch: 62% 125%; font-display: swap;
+  src: url(../fonts/archivo-latin-ext.woff2) format("woff2");
+  unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF; }
+@font-face { font-family: "Archivo"; font-style: normal; font-weight: 400 900; font-stretch: 62% 125%; font-display: swap;
+  src: url(../fonts/archivo-latin.woff2) format("woff2");
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD; }
+@font-face { font-family: "Mr Dafoe"; font-style: normal; font-weight: 400; font-display: swap;
+  src: url(../fonts/mrdafoe-latin-ext.woff2) format("woff2");
+  unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF; }
+@font-face { font-family: "Mr Dafoe"; font-style: normal; font-weight: 400; font-display: swap;
+  src: url(../fonts/mrdafoe-latin.woff2) format("woff2");
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD; }
+
 :root {
   --bg: #08080a;
   --surface: #141417;
@@ -222,6 +236,7 @@ main { overflow-x: clip; } /* reveal offsets must never widen the page */
 .contact-actions { display: flex; flex-wrap: wrap; justify-content: center; gap: 10px; max-width: 860px; }
 .loc { display: flex; align-items: center; gap: 6px; margin-top: 22px; color: var(--muted); font-size: 14.5px; }
 
+.foot:empty { display: none; }
 .foot { display: flex; flex-wrap: wrap; align-items: center; gap: 12px 24px; padding: 26px var(--pad) 40px; color: var(--muted); font-size: 14px; border-top: 1px solid var(--line); }
 .foot nav { display: flex; flex-wrap: wrap; gap: 6px 18px; }
 .foot a:hover { color: #fff; text-decoration: underline; }
@@ -347,7 +362,7 @@ main { overflow-x: clip; } /* reveal offsets must never widen the page */
   html { scroll-behavior: auto; }
 }
 @media print {
-  .top, .arrow, .gate, .opening, .toast, .cursor, .marquee, .hero-bg, .hero-hud { display: none !important; }
+  .top, .arrow, .gate, .opening, .toast, .cursor, .sp-bar, .marquee, .hero-bg, .hero-hud { display: none !important; }
   body { background: #fff; color: #000; }
 }
 
@@ -442,12 +457,18 @@ body.ready .hero-bg { opacity: 1; transition: opacity 1.4s ease; }
 .hero-hud { z-index: 1; opacity: calc(1 - var(--p) * 1.6); -webkit-mask-image: radial-gradient(ellipse 42% 62% at 50% 46%, #000 25%, transparent 100%); mask-image: radial-gradient(ellipse 42% 62% at 50% 46%, #000 25%, transparent 100%); }
 .hud-floor {
   position: absolute; left: -30%; right: -30%; bottom: -8%; height: 55%;
-  background-image: linear-gradient(rgba(255, 40, 70, 0.32) 1px, transparent 1px), linear-gradient(90deg, rgba(255, 40, 70, 0.32) 1px, transparent 1px);
-  background-size: 64px 64px; transform: perspective(520px) rotateX(64deg); transform-origin: 50% 100%;
+  overflow: hidden; transform: perspective(520px) rotateX(64deg); transform-origin: 50% 100%;
   -webkit-mask-image: linear-gradient(0deg, #000 10%, transparent 85%); mask-image: linear-gradient(0deg, #000 10%, transparent 85%);
-  animation: floor 6s linear infinite; opacity: 0;
+  opacity: 0;
 }
-@keyframes floor { to { background-position: 0 64px, 0 0; } }
+/* the grid is one cell taller than the floor and slides down one cell per loop, which looks the same as scrolling it */
+.hud-floor::before {
+  content: ""; position: absolute; left: 0; right: 0; top: -64px; bottom: 0;
+  background-image: linear-gradient(rgba(255, 40, 70, 0.32) 1px, transparent 1px), linear-gradient(90deg, rgba(255, 40, 70, 0.32) 1px, transparent 1px);
+  background-size: 64px 64px; will-change: transform;
+  animation: floor 6s linear infinite;
+}
+@keyframes floor { to { transform: translateY(64px); } }
 .scan { position: absolute; inset: 0; background: repeating-linear-gradient(0deg, rgba(0, 0, 0, 0.22) 0 1px, transparent 1px 3px); }
 
 /* the title, badge and intro paragraph */
@@ -484,7 +505,7 @@ body.ready .hero-bg { opacity: 1; transition: opacity 1.4s ease; }
 /* left edge: barcode + vertical text, like the tag on a poster */
 
 /* entrance, once the page is revealed */
-body.ready .hud-floor { animation: floor 6s linear infinite, fade-in 1.6s ease 0.3s backwards; opacity: 0.55; }
+body.ready .hud-floor { animation: fade-in 1.6s ease 0.3s backwards; opacity: 0.55; }
 @keyframes fade-in { from { opacity: 0; } }
 body.ready .hero-me { animation: me-in 1.6s cubic-bezier(0.16, 1, 0.3, 1) 0.3s backwards; }
 @keyframes me-in { from { opacity: 0; translate: 4% 6%; } }
@@ -553,7 +574,7 @@ body.ready .me-glow { animation: fade-in 2s ease 0.8s backwards; opacity: 1; }
 .contact > * { position: relative; }
 
 /* scroll progress */
-body::before { content: ""; position: fixed; left: 0; top: 0; z-index: 70; height: 2px; width: 100%; transform: scaleX(var(--sp, 0)); transform-origin: left; background: linear-gradient(90deg, var(--accent), var(--accent-2)); box-shadow: 0 0 10px var(--red-glow); pointer-events: none; }
+.sp-bar { position: fixed; left: 0; top: 0; z-index: 70; height: 2px; width: 100%; transform: scaleX(0); transform-origin: left; will-change: transform; background: linear-gradient(90deg, var(--accent), var(--accent-2)); box-shadow: 0 0 10px var(--red-glow); pointer-events: none; }
 
 /* cursor ring (mouse only) */
 .cursor { position: fixed; left: 0; top: 0; z-index: 500; pointer-events: none; width: 0; height: 0; opacity: 0; transition: opacity 0.3s; }
@@ -781,15 +802,16 @@ body.ready .me-ring circle { animation: ring-draw 1.6s cubic-bezier(0.65, 0, 0.3
 
 /* entrance */
 body.ready .hc-first { animation: rise 0.9s var(--ease) 0.15s backwards; display: inline-block; }
-body.ready .hc-sig { animation: sign 1.2s cubic-bezier(0.65, 0, 0.35, 1) 0.55s forwards; }
+body.ready .hc-sig { animation: sign 1.2s cubic-bezier(0.65, 0, 0.35, 1) 0.4s forwards; }
 @keyframes sign { to { clip-path: inset(-20% -10% -40% 0); } }
-body.ready .hc-swash path { animation: swash 0.7s cubic-bezier(0.65, 0, 0.35, 1) 1.55s forwards; }
+body.ready .hc-swash path { animation: swash 0.7s cubic-bezier(0.65, 0, 0.35, 1) 1.2s forwards; }
 @keyframes swash { to { stroke-dashoffset: 0; } }
 body.ready .hero-copy > :not(.hc-name) { animation: rise 0.9s var(--ease) backwards; }
-body.ready .hc-roles { animation-delay: 0.75s; }
-body.ready .hc-intro { animation-delay: 0.9s; }
+body.ready .hc-roles { animation-delay: 0.3s; }
+body.ready .hc-intro { animation-delay: 0.4s; }
+body.ready .hc-proof { animation-delay: 0.5s; }
 body.ready .hc-tools { animation: none; }
-body.ready .hc-tools li { animation: rise 0.6s var(--ease) backwards; animation-delay: calc(1.2s + var(--i) * 0.06s); }
+body.ready .hc-tools li { animation: rise 0.6s var(--ease) backwards; animation-delay: calc(0.7s + var(--i) * 0.05s); }
 
 /* round scroll button, bottom centre */
 
@@ -852,7 +874,7 @@ body.ready .hc-tools li { animation: rise 0.6s var(--ease) backwards; animation-
 .hp-txt b { font-size: 17px; font-weight: 700; letter-spacing: 0.01em; }
 .hp-txt small { font-size: 12px; font-weight: 600; letter-spacing: 0.16em; text-transform: uppercase; color: rgba(255, 255, 255, 0.55); transition: color 0.2s; }
 .hc-play:hover .hp-txt small { color: var(--accent-2); }
-body.ready .hc-play { animation-delay: 1.05s; }
+body.ready .hc-play { animation-delay: 0.6s; }
 @media (max-width: 900px) { .hc-play { margin-top: 2px; } .hp-btn { width: 60px; height: 60px; } }
 
 /* Reduced motion: calm versions of the animations above (keep this block last so it wins) */
@@ -875,7 +897,7 @@ body.ready .hc-play { animation-delay: 1.05s; }
   .op-streaks { display: none; }
   .gate.leaving .chosen .tile { transform: none; }
   /* nothing drifts or spins on its own */
-  body.ready .hud-floor { animation: fade-in 1.6s ease 0.3s backwards; }
+  .hud-floor::before { animation: none; }
   .m-icon { animation: none; }
   /* sections and cards fade in instead of sliding or zooming */
   .rv, .rv.in { translate: none; }
