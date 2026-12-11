@@ -127,7 +127,7 @@ const modKey = /Mac|iPhone|iPad/.test(navigator.platform || navigator.userAgent)
 function heroBlock() {
   const [head, tail] = identity.oneLiner.split(', and ');
   let i = 0;
-  const words = `${head}.`
+  const words = `${head.replace(/\.$/, '')}.`
     .split(' ')
     .map((w) => `<span class="w${/^(dashboards|plans|AI|assistants)\b/.test(w) ? ' hl' : ''}" style="--i:${i++}">${esc(w)}</span>`)
     .join(' ');

@@ -28,13 +28,19 @@ export const identity = {
   /** Headline, as on the resume. The job title at Vezapp is experience[0].role. */
   title: 'AI Engineer – Agentic Workflows & MCP',
   oneLiner:
-    'I build AI agents and MCP tools that let factories ask their own data questions in plain English, and I ship them with Claude Code.',
+    'I build AI agents and MCP servers that let factory teams ask their own production data questions in plain English, with read-only access and validated SQL so the answers stay safe.',
   status: 'Open to AI Engineer roles',
-  statusLong: 'Open to AI Engineer roles · Ahmedabad',
+  statusLong: 'Open to AI Engineer roles · Ahmedabad or remote',
   /** Hero role line. Keep to what the resume supports. */
   roles: ['AI Engineer', 'Agentic workflows & MCP', 'Python · FastAPI'],
   /** Hero tool strip: the tools I use most, from the skills list. */
   tools: ['Python', 'FastAPI', 'Claude API', 'MCP', 'SQL', 'Next.js', 'Claude Code'],
+  /** Proof line under the hero intro. Facts from the projects below only. */
+  proof: [
+    'In use by foundry and manufacturing clients',
+    'Text-to-SQL agents with SELECT-only SQL validation',
+    'About 290 backend and 123 frontend tests on Vezapp AI',
+  ],
   company: 'Vezapp Solutions LLP',
   companyCity: 'Vadodara',
   location: 'Borsad, Gujarat, India',
@@ -89,43 +95,6 @@ export const experience = [
 /** @type {Project[]} */
 export const projects = [
   {
-    id: 'vezapp-planner',
-    name: 'Vezapp Planner',
-    tagline: 'Production planning for foundries',
-    featured: true,
-    status: 'Built at Vezapp · In testing',
-    icon: 'layers',
-    gradient: 'linear-gradient(135deg,#6366f1,#8b5cf6)',
-    problem:
-      'Foundries plan monthly dispatches in Excel and only find out an order will be late when it is already late.',
-    did: "Built a web app that plans each month's dispatches against real machine capacity, shifts and holidays. Planners upload the schedule from Excel. Each order is converted into moulds, cores, metal and machine minutes using the part's rejection rate. What-if planning lets them block a machine or add overtime and see which orders move.",
-    result:
-      "Shows every order's expected dispatch date and the bottleneck machine. Has reports (dispatch performance, utilisation, plan vs actual) with PDF/Excel export, an AI assistant for questions about the plan, and separate logins per company with Admin/Planner/Viewer roles.",
-    tools: ['Django', 'Next.js', 'PostgreSQL', 'Claude API'],
-    builtWithClaudeCode: true,
-    media: {
-      logo: 'media/projects/vezapp-planner/vezapp-planner-icon.png',
-      wordmark: 'media/projects/vezapp-planner/vezapp-planner-logo-for-dark-background.png',
-      poster: 10,
-      note: 'Screenshots use demo data.',
-    },
-    shots: [
-      { src: 'media/projects/vezapp-planner/screenshots/04-plan-gantt.png', caption: 'The plan as a Gantt chart, machine by machine' },
-      { src: 'media/projects/vezapp-planner/screenshots/02-home.png', caption: "Home: today's and tomorrow's plan, and the bottleneck for the next 14 days" },
-      { src: 'media/projects/vezapp-planner/screenshots/03-plan-lines.png', caption: 'Plan lines checked against real capacity, with late orders flagged' },
-      { src: 'media/projects/vezapp-planner/screenshots/05-machine-shop.png', caption: "Machine shop: how much of each machine's time is already planned" },
-      { src: 'media/projects/vezapp-planner/screenshots/06-monthly-scheduler.png', caption: "Monthly scheduler: the month's dispatch lines, uploaded from Excel" },
-      { src: 'media/projects/vezapp-planner/screenshots/08-what-if.png', caption: 'What-if: try a change on a copy of the plan' },
-      { src: 'media/projects/vezapp-planner/screenshots/07-insights.png', caption: 'Insights: what needs attention, ranked' },
-      { src: 'media/projects/vezapp-planner/screenshots/12-ai-chat-answer.png', caption: 'The AI assistant answering a question about the plan' },
-      { src: 'media/projects/vezapp-planner/screenshots/09-reports.png', caption: 'Reports: dispatch performance, with PDF and Excel export' },
-      { src: 'media/projects/vezapp-planner/screenshots/15-plan-gantt-dark.png', caption: 'Gantt view in dark mode' },
-      { src: 'media/projects/vezapp-planner/screenshots/16-mobile-home.png', caption: 'Home on a phone' },
-      { src: 'media/projects/vezapp-planner/screenshots/17-mobile-ai-chat.png', caption: 'Insights and the AI assistant on a phone' },
-    ],
-    links: [],
-  },
-  {
     id: 'vezapp-ai',
     name: 'Vezapp AI',
     tagline: 'Multi-tenant AI data assistant',
@@ -173,6 +142,43 @@ export const projects = [
     tools: ['Python', 'MySQL', 'TallyPrime', 'Claude'],
     builtWithClaudeCode: true,
     shots: [],
+    links: [],
+  },
+  {
+    id: 'vezapp-planner',
+    name: 'Vezapp Planner',
+    tagline: 'Production planning for foundries',
+    featured: true,
+    status: 'Built at Vezapp · In testing',
+    icon: 'layers',
+    gradient: 'linear-gradient(135deg,#6366f1,#8b5cf6)',
+    problem:
+      'Foundries plan monthly dispatches in Excel and only find out an order will be late when it is already late.',
+    did: "Built a web app that plans each month's dispatches against real machine capacity, shifts and holidays. Planners upload the schedule from Excel. Each order is converted into moulds, cores, metal and machine minutes using the part's rejection rate. What-if planning lets them block a machine or add overtime and see which orders move.",
+    result:
+      "Shows every order's expected dispatch date and the bottleneck machine. Has reports (dispatch performance, utilisation, plan vs actual) with PDF/Excel export, an AI assistant for questions about the plan, and separate logins per company with Admin/Planner/Viewer roles.",
+    tools: ['Django', 'Next.js', 'PostgreSQL', 'Claude API'],
+    builtWithClaudeCode: true,
+    media: {
+      logo: 'media/projects/vezapp-planner/vezapp-planner-icon.png',
+      wordmark: 'media/projects/vezapp-planner/vezapp-planner-logo-for-dark-background.png',
+      poster: 10,
+      note: 'Screenshots use demo data.',
+    },
+    shots: [
+      { src: 'media/projects/vezapp-planner/screenshots/04-plan-gantt.png', caption: 'The plan as a Gantt chart, machine by machine' },
+      { src: 'media/projects/vezapp-planner/screenshots/02-home.png', caption: "Home: today's and tomorrow's plan, and the bottleneck for the next 14 days" },
+      { src: 'media/projects/vezapp-planner/screenshots/03-plan-lines.png', caption: 'Plan lines checked against real capacity, with late orders flagged' },
+      { src: 'media/projects/vezapp-planner/screenshots/05-machine-shop.png', caption: "Machine shop: how much of each machine's time is already planned" },
+      { src: 'media/projects/vezapp-planner/screenshots/06-monthly-scheduler.png', caption: "Monthly scheduler: the month's dispatch lines, uploaded from Excel" },
+      { src: 'media/projects/vezapp-planner/screenshots/08-what-if.png', caption: 'What-if: try a change on a copy of the plan' },
+      { src: 'media/projects/vezapp-planner/screenshots/07-insights.png', caption: 'Insights: what needs attention, ranked' },
+      { src: 'media/projects/vezapp-planner/screenshots/12-ai-chat-answer.png', caption: 'The AI assistant answering a question about the plan' },
+      { src: 'media/projects/vezapp-planner/screenshots/09-reports.png', caption: 'Reports: dispatch performance, with PDF and Excel export' },
+      { src: 'media/projects/vezapp-planner/screenshots/15-plan-gantt-dark.png', caption: 'Gantt view in dark mode' },
+      { src: 'media/projects/vezapp-planner/screenshots/16-mobile-home.png', caption: 'Home on a phone' },
+      { src: 'media/projects/vezapp-planner/screenshots/17-mobile-ai-chat.png', caption: 'Insights and the AI assistant on a phone' },
+    ],
     links: [],
   },
   {

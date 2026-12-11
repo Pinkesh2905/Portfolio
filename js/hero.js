@@ -12,7 +12,7 @@ export function heroHTML({ icon }) {
   const id = C.identity;
   // the key phrases of the one-liner stand out; the rest stays quiet
   const intro = esc(id.oneLiner)
-    .replace('AI agents and MCP tools', '<strong>AI agents and MCP tools</strong>')
+    .replace('AI agents and MCP servers', '<strong>AI agents and MCP servers</strong>')
     .replace('in plain English', '<strong>in plain English</strong>')
     .replace(/Claude Code\.?$/, (m) => `<mark>${m.replace('.', '')}</mark>.`);
 
@@ -40,6 +40,7 @@ export function heroHTML({ icon }) {
       <h1 class="hc-name" id="hero-name"><span class="hc-first">PINKESH</span> <span class="hc-sig">Darji<svg class="hc-swash" viewBox="0 0 300 40" preserveAspectRatio="none" aria-hidden="true"><path pathLength="1" d="M4 30 C 70 18, 150 10, 296 6"/></svg></span></h1>
       <p class="hc-roles">${id.roles.map((r) => `<span>${esc(r)}</span>`).join('<i aria-hidden="true"></i>')}</p>
       <p class="hc-intro">${intro}</p>
+      ${id.proof?.length ? `<ul class="hc-proof" aria-label="Proof">${id.proof.map((t) => `<li>${icon('check', 15)}<span>${esc(t)}</span></li>`).join('')}</ul>` : ''}
       <a class="hc-play" href="#glance" aria-label="Press play: scroll to the next section">
         <span class="hp-btn" aria-hidden="true">${icon('play', 22)}</span>
         <span class="hp-txt" aria-hidden="true"><b>Press play</b><small>Start the tour</small></span>

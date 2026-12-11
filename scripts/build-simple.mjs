@@ -26,12 +26,12 @@ const html = `<!DOCTYPE html>
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Pinkesh Darji — Data Analyst (BI &amp; AI Solutions) · Simple view</title>
+<title>Pinkesh Darji · AI Engineer (Python, FastAPI, MCP) · Simple view</title>
 <meta name="description" content="${esc(id.oneLiner)}">
 <meta name="color-scheme" content="light dark">
 <link rel="canonical" href="${id.siteUrl}/simple.html">
 <link rel="icon" type="image/png" sizes="32x32" href="images/favicon-32.png">
-<meta property="og:title" content="Pinkesh Darji — Data Analyst (BI &amp; AI Solutions)">
+<meta property="og:title" content="Pinkesh Darji · AI Engineer (Python, FastAPI, MCP)">
 <meta property="og:description" content="${esc(id.oneLiner)}">
 <meta property="og:image" content="${id.siteUrl}/images/og.png">
 <meta name="twitter:card" content="summary_large_image">

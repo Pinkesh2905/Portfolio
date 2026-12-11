@@ -174,6 +174,7 @@ function logoCard(p) {
       : `<span class="lc-icon" style="background:${p.gradient}">${icon(p.icon, 56, 1.6)}</span><span class="lc-name">${esc(p.name)}</span>`;
   return `<a class="card poster logo-card" href="#projects/${p.id}" data-id="${p.id}" style="--g:${p.gradient}" aria-label="${esc(p.name)}: ${esc(p.tagline)}">
     <span class="lc-glow" aria-hidden="true"></span>
+    <span class="badge lc-status">${esc(shortStatus(p))}</span>
     <span class="lc-mark">${mark}</span>
     <span class="lc-more" aria-hidden="true">View project ${icon('arrow-right', 14)}</span>
   </a>`;
@@ -265,10 +266,8 @@ function marquee(items, dir, cls = '') {
   const run = items.map((t) => `<span>${esc(t)}</span><b aria-hidden="true">✦</b>`).join('');
   return `<div class="marquee ${cls}" data-dir="${dir}" aria-hidden="true"><div class="mq-inner"><div>${run}</div><div>${run}</div></div></div>`;
 }
-const skillWords = () => {
-  const all = [...C.skillsWidget, ...C.skills.flatMap((g) => g.items)].filter((t) => t.length <= 18);
-  return [...new Set(all)];
-};
+// the band repeats the hero's short tool list, so a recruiter reads it in one pass
+const skillWords = () => [...new Set(identity.tools)];
 
 let renderedPicks = '';
 function render() {
@@ -975,26 +974,29 @@ addEventListener('hashchange', () => route());
 
 
 /* ── boot ────────────────────────────────────────────────── */
-// Fresh visit: red P intro (with sound) → "Who's viewing?" → hero.
-// Same session, or a link straight to a section or project: no intro, no picker.
+// Content first: every visit opens straight on the hero, in the Recruiter view unless the
+// visitor picked another profile (header menu). No sound plays until the visitor asks for it.
+// The red P intro and the "Who's viewing?" picker still play with ?intro in the address.
 $('#main').tabIndex = -1;
+const deepLink = !!location.hash;
+const wantsIntro = new URLSearchParams(location.search).has('intro') && !deepLink;
+// a visitor who hasn't picked a profile sees the Recruiter view
+if (!profile && !wantsIntro) setProfile('recruiter', { rerender: false });
 initMotion();
 render();
 wirePeek();
 
-const deepLink = !!location.hash;
-if (deepLink || store.get('pd-intro')) {
-  if (!profile && !deepLink) showGate();
-  else {
-    if (!profile) setProfile('guest', { rerender: false });
-    reveal();
-    route();
-    if (location.hash && !isModalHash(location.hash)) {
-      const go = () => scrollToTarget(location.hash, { immediate: true });
-      requestAnimationFrame(go);
-      document.fonts?.ready.then(go);
-    }
+if (!wantsIntro) {
+  reveal();
+  route();
+  if (location.hash && !isModalHash(location.hash)) {
+    const go = () => scrollToTarget(location.hash, { immediate: true });
+    requestAnimationFrame(go);
+    document.fonts?.ready.then(go);
   }
+} else if (store.get('pd-intro')) {
+  if (profile) { reveal(); route(); }
+  else showGate();
 } else {
   lockPage();
   playIntro().then((clearIntro) => {

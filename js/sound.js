@@ -7,8 +7,9 @@
 const KEY = 'pd-sound';
 let ctx = null;
 
+// Off until the visitor turns it on with the speaker button, so nothing plays unasked.
 export const soundOn = () => {
-  try { return localStorage.getItem(KEY) !== 'off'; } catch { return true; }
+  try { return localStorage.getItem(KEY) === 'on'; } catch { return false; }
 };
 export function setSound(on) {
   try { localStorage.setItem(KEY, on ? 'on' : 'off'); } catch { /* private mode */ }
