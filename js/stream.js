@@ -174,6 +174,7 @@ function logoCard(p) {
       : `<span class="lc-icon" style="background:${p.gradient}">${icon(p.icon, 56, 1.6)}</span><span class="lc-name">${esc(p.name)}</span>`;
   return `<a class="card poster logo-card" href="#projects/${p.id}" data-id="${p.id}" style="--g:${p.gradient}" aria-label="${esc(p.name)}: ${esc(p.tagline)}">
     <span class="lc-glow" aria-hidden="true"></span>
+    <span class="badge lc-status">${esc(shortStatus(p))}</span>
     <span class="lc-mark">${mark}</span>
     <span class="lc-more" aria-hidden="true">View project ${icon('arrow-right', 14)}</span>
   </a>`;
@@ -254,7 +255,7 @@ function contact() {
         <a class="btn" href="${identity.phoneHref}">${icon('phone', 20)} ${esc(identity.phone)}</a>
         <a class="btn" href="${identity.linkedin}" ${ext}>${brand('linkedin')} LinkedIn</a>
         <a class="btn" href="${identity.github}" ${ext}>${brand('github')} GitHub</a>
-        <a class="btn" href="${identity.resume}" ${ext}>${icon('file-text', 20)} Resume (PDF)</a>
+        <a class="btn" href="${identity.resumePage}">${icon('file-text', 20)} Resume</a>
       </div>
       <p class="loc">${icon('map-pin', 16)} ${esc(identity.location)}</p>
     </section>`;
@@ -265,10 +266,8 @@ function marquee(items, dir, cls = '') {
   const run = items.map((t) => `<span>${esc(t)}</span><b aria-hidden="true">✦</b>`).join('');
   return `<div class="marquee ${cls}" data-dir="${dir}" aria-hidden="true"><div class="mq-inner"><div>${run}</div><div>${run}</div></div></div>`;
 }
-const skillWords = () => {
-  const all = [...C.skillsWidget, ...C.skills.flatMap((g) => g.items)].filter((t) => t.length <= 18);
-  return [...new Set(all)];
-};
+// the band repeats the hero's short tool list, so a recruiter reads it in one pass
+const skillWords = () => [...new Set(identity.tools)];
 
 let renderedPicks = '';
 function render() {
@@ -467,7 +466,7 @@ function aboutView() {
           <h2 id="m-title">${esc(identity.name)}</h2>
           <p class="m-tag">${esc(identity.title)}</p>
           <div class="m-actions">
-            <a class="btn primary" href="${identity.resume}" ${ext}>${icon('play', 18)} Resume</a>
+            <a class="btn primary" href="${identity.resumePage}">${icon('play', 18)} Resume</a>
             <a class="btn" href="#contact">${icon('mail', 18)} Contact</a>
           </div>
         </div>
@@ -673,7 +672,7 @@ function spotlightItems() {
     ...C.projects.map((p) => ({ label: p.name, hint: `Project · ${p.tagline}`, words: p.tools.join(' '), glyph: tile(p.gradient, icon(p.icon, 16)), run: go(`#projects/${p.id}`) })),
     { label: 'About', hint: 'Who I am and how I work', glyph: tile(grey, icon('user', 16)), run: go('#about') },
     ...NAV.map(([id, l]) => ({ label: l, hint: 'Section', glyph: tile(grey, icon('chevron-right', 16)), run: go(`#${id}`) })),
-    { label: 'Resume (PDF)', hint: 'Opens in a new tab', glyph: tile(grey, icon('file-text', 16)), run: () => window.open(identity.resume, '_blank', 'noopener') },
+    { label: 'Resume', hint: 'View or download', glyph: tile(grey, icon('file-text', 16)), run: () => { location.href = identity.resumePage; } },
     { label: 'Copy email address', hint: identity.email, glyph: tile(grey, icon('copy', 16)), run: () => copyText(identity.email) },
     { label: 'LinkedIn', hint: 'Opens in a new tab', glyph: tile(grey, brand('linkedin', 16)), run: () => window.open(identity.linkedin, '_blank', 'noopener') },
     { label: 'GitHub', hint: 'Opens in a new tab', glyph: tile(grey, brand('github', 16)), run: () => window.open(identity.github, '_blank', 'noopener') },
@@ -975,26 +974,29 @@ addEventListener('hashchange', () => route());
 
 
 /* ── boot ────────────────────────────────────────────────── */
-// Fresh visit: red P intro (with sound) → "Who's viewing?" → hero.
-// Same session, or a link straight to a section or project: no intro, no picker.
+// Content first: every visit opens straight on the hero, in the Recruiter view unless the
+// visitor picked another profile (header menu). No sound plays until the visitor asks for it.
+// The red P intro and the "Who's viewing?" picker still play with ?intro in the address.
 $('#main').tabIndex = -1;
+const deepLink = !!location.hash;
+const wantsIntro = new URLSearchParams(location.search).has('intro') && !deepLink;
+// a visitor who hasn't picked a profile sees the Recruiter view
+if (!profile && !wantsIntro) setProfile('recruiter', { rerender: false });
 initMotion();
 render();
 wirePeek();
 
-const deepLink = !!location.hash;
-if (deepLink || store.get('pd-intro')) {
-  if (!profile && !deepLink) showGate();
-  else {
-    if (!profile) setProfile('guest', { rerender: false });
-    reveal();
-    route();
-    if (location.hash && !isModalHash(location.hash)) {
-      const go = () => scrollToTarget(location.hash, { immediate: true });
-      requestAnimationFrame(go);
-      document.fonts?.ready.then(go);
-    }
+if (!wantsIntro) {
+  reveal();
+  route();
+  if (location.hash && !isModalHash(location.hash)) {
+    const go = () => scrollToTarget(location.hash, { immediate: true });
+    requestAnimationFrame(go);
+    document.fonts?.ready.then(go);
   }
+} else if (store.get('pd-intro')) {
+  if (profile) { reveal(); route(); }
+  else showGate();
 } else {
   lockPage();
   playIntro().then((clearIntro) => {

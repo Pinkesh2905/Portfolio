@@ -28,13 +28,19 @@ export const identity = {
   /** Headline, as on the resume. The job title at Vezapp is experience[0].role. */
   title: 'AI Engineer – Agentic Workflows & MCP',
   oneLiner:
-    'I build AI agents and MCP tools that let factories ask their own data questions in plain English, and I ship them with Claude Code.',
+    'I build AI agents and MCP servers that let factory teams ask their own production data questions in plain English, with read-only access and validated SQL so the answers stay safe.',
   status: 'Open to AI Engineer roles',
-  statusLong: 'Open to AI Engineer roles · Ahmedabad',
+  statusLong: 'Open to AI Engineer roles · Ahmedabad or remote',
   /** Hero role line. Keep to what the resume supports. */
   roles: ['AI Engineer', 'Agentic workflows & MCP', 'Python · FastAPI'],
   /** Hero tool strip: the tools I use most, from the skills list. */
   tools: ['Python', 'FastAPI', 'Claude API', 'MCP', 'SQL', 'Next.js', 'Claude Code'],
+  /** Proof line under the hero intro. Facts from the projects below only. */
+  proof: [
+    'In use by foundry and manufacturing clients',
+    'Text-to-SQL agents with SELECT-only SQL validation',
+    'About 290 backend and 123 frontend tests on Vezapp AI',
+  ],
   company: 'Vezapp Solutions LLP',
   companyCity: 'Vadodara',
   location: 'Borsad, Gujarat, India',
@@ -45,6 +51,8 @@ export const identity = {
   // The resume uses linkedin.com/in/pinkesh29; the old site used a different slug. One URL only.
   linkedin: 'https://www.linkedin.com/in/pinkesh29',
   resume: 'Pinkesh_Darji_Resume.pdf',
+  /** Resume shown as page pictures, easy to read on a phone; links to the PDF too. */
+  resumePage: 'resume.html',
   simple: 'simple.html',
   siteUrl: 'https://pinkeshh.vercel.app',
   avatar: { webp: 'images/avatar.webp', jpg: 'images/avatar.jpg' },
@@ -88,43 +96,6 @@ export const experience = [
 
 /** @type {Project[]} */
 export const projects = [
-  {
-    id: 'vezapp-planner',
-    name: 'Vezapp Planner',
-    tagline: 'Production planning for foundries',
-    featured: true,
-    status: 'Built at Vezapp · In testing',
-    icon: 'layers',
-    gradient: 'linear-gradient(135deg,#6366f1,#8b5cf6)',
-    problem:
-      'Foundries plan monthly dispatches in Excel and only find out an order will be late when it is already late.',
-    did: "Built a web app that plans each month's dispatches against real machine capacity, shifts and holidays. Planners upload the schedule from Excel. Each order is converted into moulds, cores, metal and machine minutes using the part's rejection rate. What-if planning lets them block a machine or add overtime and see which orders move.",
-    result:
-      "Shows every order's expected dispatch date and the bottleneck machine. Has reports (dispatch performance, utilisation, plan vs actual) with PDF/Excel export, an AI assistant for questions about the plan, and separate logins per company with Admin/Planner/Viewer roles.",
-    tools: ['Django', 'Next.js', 'PostgreSQL', 'Claude API'],
-    builtWithClaudeCode: true,
-    media: {
-      logo: 'media/projects/vezapp-planner/vezapp-planner-icon.png',
-      wordmark: 'media/projects/vezapp-planner/vezapp-planner-logo-for-dark-background.png',
-      poster: 10,
-      note: 'Screenshots use demo data.',
-    },
-    shots: [
-      { src: 'media/projects/vezapp-planner/screenshots/04-plan-gantt.png', caption: 'The plan as a Gantt chart, machine by machine' },
-      { src: 'media/projects/vezapp-planner/screenshots/02-home.png', caption: "Home: today's and tomorrow's plan, and the bottleneck for the next 14 days" },
-      { src: 'media/projects/vezapp-planner/screenshots/03-plan-lines.png', caption: 'Plan lines checked against real capacity, with late orders flagged' },
-      { src: 'media/projects/vezapp-planner/screenshots/05-machine-shop.png', caption: "Machine shop: how much of each machine's time is already planned" },
-      { src: 'media/projects/vezapp-planner/screenshots/06-monthly-scheduler.png', caption: "Monthly scheduler: the month's dispatch lines, uploaded from Excel" },
-      { src: 'media/projects/vezapp-planner/screenshots/08-what-if.png', caption: 'What-if: try a change on a copy of the plan' },
-      { src: 'media/projects/vezapp-planner/screenshots/07-insights.png', caption: 'Insights: what needs attention, ranked' },
-      { src: 'media/projects/vezapp-planner/screenshots/12-ai-chat-answer.png', caption: 'The AI assistant answering a question about the plan' },
-      { src: 'media/projects/vezapp-planner/screenshots/09-reports.png', caption: 'Reports: dispatch performance, with PDF and Excel export' },
-      { src: 'media/projects/vezapp-planner/screenshots/15-plan-gantt-dark.png', caption: 'Gantt view in dark mode' },
-      { src: 'media/projects/vezapp-planner/screenshots/16-mobile-home.png', caption: 'Home on a phone' },
-      { src: 'media/projects/vezapp-planner/screenshots/17-mobile-ai-chat.png', caption: 'Insights and the AI assistant on a phone' },
-    ],
-    links: [],
-  },
   {
     id: 'vezapp-ai',
     name: 'Vezapp AI',
@@ -176,6 +147,43 @@ export const projects = [
     links: [],
   },
   {
+    id: 'vezapp-planner',
+    name: 'Vezapp Planner',
+    tagline: 'Production planning for foundries',
+    featured: true,
+    status: 'Built at Vezapp · In testing',
+    icon: 'layers',
+    gradient: 'linear-gradient(135deg,#6366f1,#8b5cf6)',
+    problem:
+      'Foundries plan monthly dispatches in Excel and only find out an order will be late when it is already late.',
+    did: "Built a web app that plans each month's dispatches against real machine capacity, shifts and holidays. Planners upload the schedule from Excel. Each order is converted into moulds, cores, metal and machine minutes using the part's rejection rate. What-if planning lets them block a machine or add overtime and see which orders move.",
+    result:
+      "Shows every order's expected dispatch date and the bottleneck machine. Has reports (dispatch performance, utilisation, plan vs actual) with PDF/Excel export, an AI assistant for questions about the plan, and separate logins per company with Admin/Planner/Viewer roles.",
+    tools: ['Django', 'Next.js', 'PostgreSQL', 'Claude API'],
+    builtWithClaudeCode: true,
+    media: {
+      logo: 'media/projects/vezapp-planner/vezapp-planner-icon.png',
+      wordmark: 'media/projects/vezapp-planner/vezapp-planner-logo-for-dark-background.png',
+      poster: 10,
+      note: 'Screenshots use demo data.',
+    },
+    shots: [
+      { src: 'media/projects/vezapp-planner/screenshots/04-plan-gantt.png', caption: 'The plan as a Gantt chart, machine by machine' },
+      { src: 'media/projects/vezapp-planner/screenshots/02-home.png', caption: "Home: today's and tomorrow's plan, and the bottleneck for the next 14 days" },
+      { src: 'media/projects/vezapp-planner/screenshots/03-plan-lines.png', caption: 'Plan lines checked against real capacity, with late orders flagged' },
+      { src: 'media/projects/vezapp-planner/screenshots/05-machine-shop.png', caption: "Machine shop: how much of each machine's time is already planned" },
+      { src: 'media/projects/vezapp-planner/screenshots/06-monthly-scheduler.png', caption: "Monthly scheduler: the month's dispatch lines, uploaded from Excel" },
+      { src: 'media/projects/vezapp-planner/screenshots/08-what-if.png', caption: 'What-if: try a change on a copy of the plan' },
+      { src: 'media/projects/vezapp-planner/screenshots/07-insights.png', caption: 'Insights: what needs attention, ranked' },
+      { src: 'media/projects/vezapp-planner/screenshots/12-ai-chat-answer.png', caption: 'The AI assistant answering a question about the plan' },
+      { src: 'media/projects/vezapp-planner/screenshots/09-reports.png', caption: 'Reports: dispatch performance, with PDF and Excel export' },
+      { src: 'media/projects/vezapp-planner/screenshots/15-plan-gantt-dark.png', caption: 'Gantt view in dark mode' },
+      { src: 'media/projects/vezapp-planner/screenshots/16-mobile-home.png', caption: 'Home on a phone' },
+      { src: 'media/projects/vezapp-planner/screenshots/17-mobile-ai-chat.png', caption: 'Insights and the AI assistant on a phone' },
+    ],
+    links: [],
+  },
+  {
     id: 'slow-dashboards',
     name: 'Fixing slow client dashboards',
     tagline: 'Why Looker Studio was loading slowly',
@@ -192,18 +200,18 @@ export const projects = [
   },
   {
     id: 'ipl-win-predictor',
-    name: 'IPL Win Probability Predictor',
-    tagline: 'Live win chance for the chasing team',
+    name: 'GameCastAI',
+    tagline: 'T20 win probability and score projection',
     featured: false,
     status: 'Personal project',
     icon: 'chart-column',
     gradient: 'linear-gradient(135deg,#3b82f6,#06b6d4)',
-    summary: 'Live win chance for the chasing team, built from ball-by-ball IPL data.',
-    tools: ['Python', 'Pandas', 'Scikit-learn', 'Streamlit'],
+    summary: 'Live win chance for the chasing team and a projected first-innings total, built from ball-by-ball T20 data across five leagues, including the IPL. Started as an IPL win predictor.',
+    tools: ['Python', 'Pandas', 'Scikit-learn', 'FastAPI'],
     shots: [],
     links: [
-      { label: 'Live', href: 'https://pinkesh-iplwinpredictor.streamlit.app' },
-      { label: 'GitHub', href: 'https://github.com/Pinkesh2905/IPL-WinPredictor' },
+      { label: 'Live', href: 'https://gamecastai.vercel.app/' },
+      { label: 'GitHub', href: 'https://github.com/Pinkesh2905/GameCastAI' },
     ],
   },
   {
@@ -334,7 +342,7 @@ export const apps = [
   { id: 'projects', label: 'Projects', type: 'app', icon: 'folder-kanban', gradient: 'linear-gradient(160deg,#a78bfa,#6d28d9)' },
   { id: 'skills', label: 'Skills', type: 'app', icon: 'wrench', gradient: 'linear-gradient(160deg,#fbbf24,#ea580c)' },
   { id: 'education', label: 'Education', type: 'app', icon: 'graduation-cap', gradient: 'linear-gradient(160deg,#34d399,#047857)' },
-  { id: 'resume', label: 'Resume', type: 'link', icon: 'file-text', gradient: 'linear-gradient(160deg,#94a3b8,#334155)', href: identity.resume },
+  { id: 'resume', label: 'Resume', type: 'link', icon: 'file-text', gradient: 'linear-gradient(160deg,#94a3b8,#334155)', href: identity.resumePage },
   { id: 'contact', label: 'Contact', type: 'app', icon: 'mail', gradient: 'linear-gradient(160deg,#4ade80,#16a34a)' },
   { id: 'terminal', label: 'Terminal', type: 'app', icon: 'terminal', gradient: 'linear-gradient(160deg,#52525b,#09090b)' },
   { id: 'github', label: 'GitHub', type: 'link', brand: 'github', gradient: 'linear-gradient(160deg,#3f3f46,#18181b)', href: identity.github },
@@ -345,5 +353,5 @@ export const dock = [
   { id: 'phone', label: 'Call Pinkesh', icon: 'phone', gradient: 'linear-gradient(160deg,#4ade80,#16a34a)', href: identity.phoneHref },
   { id: 'mail', label: 'Email Pinkesh', icon: 'mail', gradient: 'linear-gradient(160deg,#38bdf8,#2563eb)', href: `mailto:${identity.email}` },
   { id: 'linkedin', label: 'LinkedIn', brand: 'linkedin', gradient: 'linear-gradient(160deg,#38a3f5,#0a66c2)', href: identity.linkedin, external: true },
-  { id: 'resume', label: 'Resume (PDF)', icon: 'file-text', gradient: 'linear-gradient(160deg,#94a3b8,#334155)', href: identity.resume, external: true },
+  { id: 'resume', label: 'Resume', icon: 'file-text', gradient: 'linear-gradient(160deg,#94a3b8,#334155)', href: identity.resumePage },
 ];

@@ -26,12 +26,12 @@ const html = `<!DOCTYPE html>
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Pinkesh Darji — Data Analyst (BI &amp; AI Solutions) · Simple view</title>
+<title>Pinkesh Darji · AI Engineer (Python, FastAPI, MCP) · Simple view</title>
 <meta name="description" content="${esc(id.oneLiner)}">
 <meta name="color-scheme" content="light dark">
 <link rel="canonical" href="${id.siteUrl}/simple.html">
 <link rel="icon" type="image/png" sizes="32x32" href="images/favicon-32.png">
-<meta property="og:title" content="Pinkesh Darji — Data Analyst (BI &amp; AI Solutions)">
+<meta property="og:title" content="Pinkesh Darji · AI Engineer (Python, FastAPI, MCP)">
 <meta property="og:description" content="${esc(id.oneLiner)}">
 <meta property="og:image" content="${id.siteUrl}/images/og.png">
 <meta name="twitter:card" content="summary_large_image">
@@ -94,7 +94,7 @@ ${JSON.stringify({
       </div>
     </div>
     <p class="lead">${esc(id.oneLiner)}</p>
-    <p class="links"><a href="${id.resume}">Resume (PDF)</a><a href="mailto:${id.email}">${esc(id.email)}</a><a href="${id.linkedin}" rel="noopener">LinkedIn</a><a href="${id.github}" rel="noopener">GitHub</a></p>
+    <p class="links"><a href="${id.resumePage}">Resume</a><a href="mailto:${id.email}">${esc(id.email)}</a><a href="${id.linkedin}" rel="noopener">LinkedIn</a><a href="${id.github}" rel="noopener">GitHub</a></p>
     <nav class="jump" aria-label="Sections"><a href="#about">About</a><a href="#experience">Experience</a><a href="#projects">Projects</a><a href="#skills">Skills</a><a href="#education">Education</a><a href="#contact">Contact</a></nav>
   </header>
 
@@ -146,7 +146,7 @@ ${JSON.stringify({
       <li>LinkedIn: <a href="${id.linkedin}" rel="noopener">${esc(id.linkedin.replace('https://www.', ''))}</a></li>
       <li>GitHub: <a href="${id.github}" rel="noopener">${esc(id.github.replace('https://', ''))}</a></li>
       <li>Location: ${esc(id.location)}</li>
-      <li>Resume: <a href="${id.resume}">PDF</a></li>
+      <li>Resume: <a href="${id.resumePage}">view</a> or <a href="${id.resume}" download>download the PDF</a></li>
     </ul>
   </section>
 

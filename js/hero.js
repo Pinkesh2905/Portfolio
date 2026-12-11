@@ -12,7 +12,7 @@ export function heroHTML({ icon }) {
   const id = C.identity;
   // the key phrases of the one-liner stand out; the rest stays quiet
   const intro = esc(id.oneLiner)
-    .replace('AI agents and MCP tools', '<strong>AI agents and MCP tools</strong>')
+    .replace('AI agents and MCP servers', '<strong>AI agents and MCP servers</strong>')
     .replace('in plain English', '<strong>in plain English</strong>')
     .replace(/Claude Code\.?$/, (m) => `<mark>${m.replace('.', '')}</mark>.`);
 
@@ -40,6 +40,7 @@ export function heroHTML({ icon }) {
       <h1 class="hc-name" id="hero-name"><span class="hc-first">PINKESH</span> <span class="hc-sig">Darji<svg class="hc-swash" viewBox="0 0 300 40" preserveAspectRatio="none" aria-hidden="true"><path pathLength="1" d="M4 30 C 70 18, 150 10, 296 6"/></svg></span></h1>
       <p class="hc-roles">${id.roles.map((r) => `<span>${esc(r)}</span>`).join('<i aria-hidden="true"></i>')}</p>
       <p class="hc-intro">${intro}</p>
+      ${id.proof?.length ? `<ul class="hc-proof" aria-label="Proof">${id.proof.map((t) => `<li>${icon('check', 15)}<span>${esc(t)}</span></li>`).join('')}</ul>` : ''}
       <a class="hc-play" href="#glance" aria-label="Press play: scroll to the next section">
         <span class="hp-btn" aria-hidden="true">${icon('play', 22)}</span>
         <span class="hp-txt" aria-hidden="true"><b>Press play</b><small>Start the tour</small></span>
@@ -73,7 +74,7 @@ export function glanceHTML({ icon, brand, ext }) {
         </div>
       </div>
       <div class="resume-card">
-        <a class="rc-doc" href="${id.resume}" ${ext} tabindex="-1" aria-hidden="true">
+        <a class="rc-doc" href="${id.resumePage}" tabindex="-1" aria-hidden="true">
           <span class="rc-sheet rc-back"></span>
           <span class="rc-sheet rc-front"><img src="images/resume-page.webp" alt="" width="360" height="466" loading="lazy" decoding="async"></span>
         </a>
@@ -81,7 +82,7 @@ export function glanceHTML({ icon, brand, ext }) {
           <p class="rc-k">Resume</p>
           <p class="rc-t">${esc(id.title)} · PDF</p>
           <div class="rc-actions">
-            <a class="rc-btn primary" href="${id.resume}" ${ext} aria-label="View resume (PDF, opens in a new tab)">${icon('eye', 16)} View</a>
+            <a class="rc-btn primary" href="${id.resumePage}" aria-label="View resume">${icon('eye', 16)} View</a>
             <a class="rc-btn" href="${id.resume}" download="Pinkesh_Darji_AI_Engineer.pdf" aria-label="Download resume (PDF)">${icon('download', 16)} Download</a>
           </div>
         </div>
