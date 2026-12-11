@@ -31,9 +31,8 @@
 <link rel="apple-touch-icon" sizes="180x180" href="images/apple-touch-icon.png">
 <link rel="manifest" href="site.webmanifest">
 
-<!-- fonts are served from this site (fonts/), so no extra connections to Google before text can show -->
-<link rel="preload" as="font" type="font/woff2" href="fonts/archivo-latin.woff2" crossorigin>
-<link rel="preload" as="font" type="font/woff2" href="fonts/mrdafoe-latin.woff2" crossorigin>
+<!-- fonts are served from this site (fonts/, see the @font-face rules in stream.css). They are
+     not preloaded: on a slow phone that made them compete with the stylesheet and scripts. -->
 <link rel="stylesheet" href="css/stream.css">
 <!-- every module the page needs, requested at once rather than one import level at a time -->
 <link rel="modulepreload" href="js/stream.js">
