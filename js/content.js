@@ -51,6 +51,8 @@ export const identity = {
   // The resume uses linkedin.com/in/pinkesh29; the old site used a different slug. One URL only.
   linkedin: 'https://www.linkedin.com/in/pinkesh29',
   resume: 'Pinkesh_Darji_Resume.pdf',
+  /** Resume shown as page pictures, easy to read on a phone; links to the PDF too. */
+  resumePage: 'resume.html',
   simple: 'simple.html',
   siteUrl: 'https://pinkeshh.vercel.app',
   avatar: { webp: 'images/avatar.webp', jpg: 'images/avatar.jpg' },
@@ -198,18 +200,18 @@ export const projects = [
   },
   {
     id: 'ipl-win-predictor',
-    name: 'IPL Win Probability Predictor',
-    tagline: 'Live win chance for the chasing team',
+    name: 'GameCastAI',
+    tagline: 'T20 win probability and score projection',
     featured: false,
     status: 'Personal project',
     icon: 'chart-column',
     gradient: 'linear-gradient(135deg,#3b82f6,#06b6d4)',
-    summary: 'Live win chance for the chasing team, built from ball-by-ball IPL data.',
-    tools: ['Python', 'Pandas', 'Scikit-learn', 'Streamlit'],
+    summary: 'Live win chance for the chasing team and a projected first-innings total, built from ball-by-ball T20 data across five leagues, including the IPL. Started as an IPL win predictor.',
+    tools: ['Python', 'Pandas', 'Scikit-learn', 'FastAPI'],
     shots: [],
     links: [
-      { label: 'Live', href: 'https://pinkesh-iplwinpredictor.streamlit.app' },
-      { label: 'GitHub', href: 'https://github.com/Pinkesh2905/IPL-WinPredictor' },
+      { label: 'Live', href: 'https://gamecastai.vercel.app/' },
+      { label: 'GitHub', href: 'https://github.com/Pinkesh2905/GameCastAI' },
     ],
   },
   {
@@ -340,7 +342,7 @@ export const apps = [
   { id: 'projects', label: 'Projects', type: 'app', icon: 'folder-kanban', gradient: 'linear-gradient(160deg,#a78bfa,#6d28d9)' },
   { id: 'skills', label: 'Skills', type: 'app', icon: 'wrench', gradient: 'linear-gradient(160deg,#fbbf24,#ea580c)' },
   { id: 'education', label: 'Education', type: 'app', icon: 'graduation-cap', gradient: 'linear-gradient(160deg,#34d399,#047857)' },
-  { id: 'resume', label: 'Resume', type: 'link', icon: 'file-text', gradient: 'linear-gradient(160deg,#94a3b8,#334155)', href: identity.resume },
+  { id: 'resume', label: 'Resume', type: 'link', icon: 'file-text', gradient: 'linear-gradient(160deg,#94a3b8,#334155)', href: identity.resumePage },
   { id: 'contact', label: 'Contact', type: 'app', icon: 'mail', gradient: 'linear-gradient(160deg,#4ade80,#16a34a)' },
   { id: 'terminal', label: 'Terminal', type: 'app', icon: 'terminal', gradient: 'linear-gradient(160deg,#52525b,#09090b)' },
   { id: 'github', label: 'GitHub', type: 'link', brand: 'github', gradient: 'linear-gradient(160deg,#3f3f46,#18181b)', href: identity.github },
@@ -351,5 +353,5 @@ export const dock = [
   { id: 'phone', label: 'Call Pinkesh', icon: 'phone', gradient: 'linear-gradient(160deg,#4ade80,#16a34a)', href: identity.phoneHref },
   { id: 'mail', label: 'Email Pinkesh', icon: 'mail', gradient: 'linear-gradient(160deg,#38bdf8,#2563eb)', href: `mailto:${identity.email}` },
   { id: 'linkedin', label: 'LinkedIn', brand: 'linkedin', gradient: 'linear-gradient(160deg,#38a3f5,#0a66c2)', href: identity.linkedin, external: true },
-  { id: 'resume', label: 'Resume (PDF)', icon: 'file-text', gradient: 'linear-gradient(160deg,#94a3b8,#334155)', href: identity.resume, external: true },
+  { id: 'resume', label: 'Resume', icon: 'file-text', gradient: 'linear-gradient(160deg,#94a3b8,#334155)', href: identity.resumePage },
 ];

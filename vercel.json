@@ -1,7 +1,8 @@
 {
   "rewrites": [
     { "source": "/simple", "destination": "/simple.html" },
-    { "source": "/os", "destination": "/os.html" }
+    { "source": "/os", "destination": "/os.html" },
+    { "source": "/resume", "destination": "/resume.html" }
   ],
   "headers": [
     { "source": "/images/(.*)", "headers": [{ "key": "Cache-Control", "value": "public, max-age=86400" }] },

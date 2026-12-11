@@ -94,7 +94,7 @@ ${JSON.stringify({
       </div>
     </div>
     <p class="lead">${esc(id.oneLiner)}</p>
-    <p class="links"><a href="${id.resume}">Resume (PDF)</a><a href="mailto:${id.email}">${esc(id.email)}</a><a href="${id.linkedin}" rel="noopener">LinkedIn</a><a href="${id.github}" rel="noopener">GitHub</a></p>
+    <p class="links"><a href="${id.resumePage}">Resume</a><a href="mailto:${id.email}">${esc(id.email)}</a><a href="${id.linkedin}" rel="noopener">LinkedIn</a><a href="${id.github}" rel="noopener">GitHub</a></p>
     <nav class="jump" aria-label="Sections"><a href="#about">About</a><a href="#experience">Experience</a><a href="#projects">Projects</a><a href="#skills">Skills</a><a href="#education">Education</a><a href="#contact">Contact</a></nav>
   </header>
 
@@ -146,7 +146,7 @@ ${JSON.stringify({
       <li>LinkedIn: <a href="${id.linkedin}" rel="noopener">${esc(id.linkedin.replace('https://www.', ''))}</a></li>
       <li>GitHub: <a href="${id.github}" rel="noopener">${esc(id.github.replace('https://', ''))}</a></li>
       <li>Location: ${esc(id.location)}</li>
-      <li>Resume: <a href="${id.resume}">PDF</a></li>
+      <li>Resume: <a href="${id.resumePage}">view</a> or <a href="${id.resume}" download>download the PDF</a></li>
     </ul>
   </section>
 

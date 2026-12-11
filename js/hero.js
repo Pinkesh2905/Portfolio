@@ -74,7 +74,7 @@ export function glanceHTML({ icon, brand, ext }) {
         </div>
       </div>
       <div class="resume-card">
-        <a class="rc-doc" href="${id.resume}" ${ext} tabindex="-1" aria-hidden="true">
+        <a class="rc-doc" href="${id.resumePage}" tabindex="-1" aria-hidden="true">
           <span class="rc-sheet rc-back"></span>
           <span class="rc-sheet rc-front"><img src="images/resume-page.webp" alt="" width="360" height="466" loading="lazy" decoding="async"></span>
         </a>
@@ -82,7 +82,7 @@ export function glanceHTML({ icon, brand, ext }) {
           <p class="rc-k">Resume</p>
           <p class="rc-t">${esc(id.title)} · PDF</p>
           <div class="rc-actions">
-            <a class="rc-btn primary" href="${id.resume}" ${ext} aria-label="View resume (PDF, opens in a new tab)">${icon('eye', 16)} View</a>
+            <a class="rc-btn primary" href="${id.resumePage}" aria-label="View resume">${icon('eye', 16)} View</a>
             <a class="rc-btn" href="${id.resume}" download="Pinkesh_Darji_AI_Engineer.pdf" aria-label="Download resume (PDF)">${icon('download', 16)} Download</a>
           </div>
         </div>

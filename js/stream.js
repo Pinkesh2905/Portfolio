@@ -255,7 +255,7 @@ function contact() {
         <a class="btn" href="${identity.phoneHref}">${icon('phone', 20)} ${esc(identity.phone)}</a>
         <a class="btn" href="${identity.linkedin}" ${ext}>${brand('linkedin')} LinkedIn</a>
         <a class="btn" href="${identity.github}" ${ext}>${brand('github')} GitHub</a>
-        <a class="btn" href="${identity.resume}" ${ext}>${icon('file-text', 20)} Resume (PDF)</a>
+        <a class="btn" href="${identity.resumePage}">${icon('file-text', 20)} Resume</a>
       </div>
       <p class="loc">${icon('map-pin', 16)} ${esc(identity.location)}</p>
     </section>`;
@@ -466,7 +466,7 @@ function aboutView() {
           <h2 id="m-title">${esc(identity.name)}</h2>
           <p class="m-tag">${esc(identity.title)}</p>
           <div class="m-actions">
-            <a class="btn primary" href="${identity.resume}" ${ext}>${icon('play', 18)} Resume</a>
+            <a class="btn primary" href="${identity.resumePage}">${icon('play', 18)} Resume</a>
             <a class="btn" href="#contact">${icon('mail', 18)} Contact</a>
           </div>
         </div>
@@ -672,7 +672,7 @@ function spotlightItems() {
     ...C.projects.map((p) => ({ label: p.name, hint: `Project · ${p.tagline}`, words: p.tools.join(' '), glyph: tile(p.gradient, icon(p.icon, 16)), run: go(`#projects/${p.id}`) })),
     { label: 'About', hint: 'Who I am and how I work', glyph: tile(grey, icon('user', 16)), run: go('#about') },
     ...NAV.map(([id, l]) => ({ label: l, hint: 'Section', glyph: tile(grey, icon('chevron-right', 16)), run: go(`#${id}`) })),
-    { label: 'Resume (PDF)', hint: 'Opens in a new tab', glyph: tile(grey, icon('file-text', 16)), run: () => window.open(identity.resume, '_blank', 'noopener') },
+    { label: 'Resume', hint: 'View or download', glyph: tile(grey, icon('file-text', 16)), run: () => { location.href = identity.resumePage; } },
     { label: 'Copy email address', hint: identity.email, glyph: tile(grey, icon('copy', 16)), run: () => copyText(identity.email) },
     { label: 'LinkedIn', hint: 'Opens in a new tab', glyph: tile(grey, brand('linkedin', 16)), run: () => window.open(identity.linkedin, '_blank', 'noopener') },
     { label: 'GitHub', hint: 'Opens in a new tab', glyph: tile(grey, brand('github', 16)), run: () => window.open(identity.github, '_blank', 'noopener') },

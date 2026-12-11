@@ -85,7 +85,7 @@ function profileWidget(avatarPx) {
       </div>
       <span class="pill">${esc(identity.status)}</span>
       <div class="btn-row">
-        <a class="wbtn primary" href="${identity.resume}" ${ext}>${icon('file-text', 18)} Resume</a>
+        <a class="wbtn primary" href="${identity.resumePage}">${icon('file-text', 18)} Resume</a>
         <a class="wbtn secondary" href="#contact" data-nav="contact">${icon('mail', 18)} Contact</a>
       </div>
     </section>`;
@@ -315,7 +315,7 @@ const screens = {
           linkRow({ brand: 'linkedin', gradient: 'linear-gradient(160deg,#38a3f5,#0a66c2)', title: 'LinkedIn', sub: 'linkedin.com/in/pinkesh29', href: identity.linkedin, external: true }) +
           linkRow({ brand: 'github', gradient: 'linear-gradient(160deg,#3f3f46,#18181b)', title: 'GitHub', sub: 'github.com/Pinkesh2905', href: identity.github, external: true }) +
           `<div class="row"><span class="mini sm" style="background:linear-gradient(160deg,#fb7185,#e11d48)">${icon('map-pin', 18)}</span><span class="grow"><span class="t">Location</span><div class="s">${esc(identity.location)}</div></span></div>` +
-          linkRow({ icon: 'file-text', gradient: 'linear-gradient(160deg,#94a3b8,#334155)', title: 'Resume', sub: 'PDF', href: identity.resume, external: true }),
+          linkRow({ icon: 'file-text', gradient: 'linear-gradient(160deg,#94a3b8,#334155)', title: 'Resume', sub: 'View or download', href: identity.resumePage }),
       )}`,
   }),
 
@@ -365,8 +365,8 @@ function termRun(cmd) {
     case 'contact':
       return `Email:    ${e.email}\nPhone:    ${e.phone}\nLinkedIn: ${e.linkedin}\nGitHub:   ${e.github}\nLocation: ${e.location}`;
     case 'resume':
-      window.open(e.resume, '_blank', 'noopener');
-      return 'Opening resume (PDF)…';
+      window.open(e.resumePage, '_blank', 'noopener');
+      return 'Opening resume…';
     default:
       return `command not found: ${cmd}. Try "help".`;
   }
