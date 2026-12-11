@@ -31,11 +31,20 @@
 <link rel="apple-touch-icon" sizes="180x180" href="images/apple-touch-icon.png">
 <link rel="manifest" href="site.webmanifest">
 
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,400..900&family=Mr+Dafoe&display=swap" onload="this.onload=null;this.rel='stylesheet'">
-<noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,400..900&family=Mr+Dafoe&display=swap"></noscript>
+<!-- fonts are served from this site (fonts/), so no extra connections to Google before text can show -->
+<link rel="preload" as="font" type="font/woff2" href="fonts/archivo-latin.woff2" crossorigin>
+<link rel="preload" as="font" type="font/woff2" href="fonts/mrdafoe-latin.woff2" crossorigin>
 <link rel="stylesheet" href="css/stream.css">
+<!-- every module the page needs, requested at once rather than one import level at a time -->
+<link rel="modulepreload" href="js/stream.js">
+<link rel="modulepreload" href="js/content.js">
+<link rel="modulepreload" href="js/icons.js">
+<link rel="modulepreload" href="js/sound.js">
+<link rel="modulepreload" href="js/intro.js">
+<link rel="modulepreload" href="js/hero.js">
+<link rel="modulepreload" href="js/herobg.js">
+<link rel="modulepreload" href="js/motion.js">
+<link rel="modulepreload" href="js/vendor/lenis.mjs">
 
 <script type="application/ld+json">
 {

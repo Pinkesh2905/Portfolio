@@ -1,6 +1,8 @@
 // Hero background: soft red light and smoke around the portrait, fading to black away from it,
 // with a few broad, slow rays. One fragment shader at reduced resolution; paused when the hero
 // is off screen or the tab is hidden; a single still frame for reduced motion.
+// Draws at most 30 times a second: the smoke drifts slowly, so more frames only cost battery and
+// smoothness elsewhere on the page (a 120 Hz screen would otherwise draw it 120 times a second).
 // Without WebGL, the CSS gradient on .hero-bg shows instead.
 
 const FRAG = `
@@ -91,7 +93,8 @@ export function startHeroBg(canvas) {
   const target = { x: 0, y: 0 };
   const mouse = { x: 0, y: 0 };
   let clock = 20 + Math.random() * 200;
-  let last = 0, raf = 0, visible = true;
+  let last = 0, raf = 0, visible = true, lastDraw = 0;
+  const FRAME_MS = 1000 / 30;
   let active = false; // stays still until the page is revealed, and while overlays cover it
   // phones get fewer pixels from the start; any device drops further if frames run slow
   let quality = matchMedia('(pointer: coarse)').matches ? 0.6 : 1;
@@ -126,7 +129,7 @@ export function startHeroBg(canvas) {
     }
     mouse.x += (target.x - mouse.x) * 0.05;
     mouse.y += (target.y - mouse.y) * 0.05;
-    draw();
+    if (now - lastDraw >= FRAME_MS - 2) { lastDraw = now; draw(); }
     play();
   };
   function play() { if (!raf && active && visible && !document.hidden) raf = requestAnimationFrame(frame); }
