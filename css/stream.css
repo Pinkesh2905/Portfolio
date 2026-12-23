@@ -931,3 +931,17 @@ body.ready .hc-play { animation-delay: 0.6s; }
 .art-mark { position: absolute; left: 50%; top: 44%; z-index: 1; width: clamp(56px, 26%, 88px); aspect-ratio: 1; translate: -50% -50%; filter: drop-shadow(0 12px 24px rgba(0, 0, 0, 0.45)); transition: transform 0.5s var(--spring); }
 .card:hover .art-mark { transform: translateY(-4px) rotate(-3deg) scale(1.06); }
 @media (max-width: 700px) { .art-mark { width: 28%; top: 42%; } }
+
+/* featured cards: badge, logo, name and "View project" each get their own row, so they never overlap */
+.track.grid .logo-card { grid-template-rows: auto 1fr auto; justify-items: center; align-items: center; gap: 8px; padding: 10px 10px 12px; }
+.track.grid .logo-card .lc-status { position: relative; left: auto; top: auto; justify-self: start; }
+.track.grid .logo-card .lc-mark { gap: 10px; }
+.track.grid .logo-card :is(.lc-logo, .lc-icon) { width: clamp(48px, 40%, 100px); }
+.track.grid .logo-card .lc-more { position: relative; bottom: auto; }
+.track.grid .logo-card:hover .lc-mark, .track.grid .logo-card:focus-visible .lc-mark { transform: translateY(-4px) scale(1.03); }
+@media (max-width: 700px) {
+  /* phones: featured cards grow to fit their content; other cards are square so the logo sits between badge and title */
+  .track.grid .card.poster { aspect-ratio: auto; min-height: 200px; }
+  .track.grid .card:not(.poster) { aspect-ratio: 1 / 1; }
+  .track.grid .art-mark { width: 26%; top: 40%; }
+}
