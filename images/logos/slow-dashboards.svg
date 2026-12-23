@@ -1,0 +1,14 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128" role="img" aria-label="Fixing slow dashboards logo">
+  <defs>
+    <linearGradient id="g" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#f59e0b"/><stop offset="1" stop-color="#ef4444"/></linearGradient>
+    <linearGradient id="h" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fff" stop-opacity=".28"/><stop offset=".5" stop-color="#fff" stop-opacity="0"/></linearGradient>
+  </defs>
+  <rect width="128" height="128" rx="30" fill="url(#g)"/>
+  <rect x="1.5" y="1.5" width="125" height="125" rx="28.5" fill="url(#h)" stroke="#fff" stroke-opacity=".22" stroke-width="3"/>
+  <g stroke="#fff" stroke-width="7" stroke-linecap="round" stroke-linejoin="round" fill="none">
+    <path d="M30 88 A36 36 0 1 1 98 88"/>
+    <path d="M64 76 L88 54"/>
+  </g>
+  <circle cx="64" cy="76" r="8" fill="#fff"/>
+  <g stroke="#fff" stroke-opacity=".7" stroke-width="5" stroke-linecap="round"><path d="M36 64 h6"/><path d="M64 34 v6"/><path d="M86 64 h6"/></g>
+</svg>

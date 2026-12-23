@@ -925,3 +925,8 @@ body.ready .hc-play { animation-delay: 0.6s; }
   .track.grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; }
   .track.grid .art-title { font-size: 17px; }
 }
+
+/* a project's logo on cards with no screenshot (drawn ones live in images/logos/) */
+.art-mark { position: absolute; left: 50%; top: 40%; z-index: 1; width: clamp(64px, 30%, 96px); aspect-ratio: 1; translate: -50% -50%; filter: drop-shadow(0 12px 24px rgba(0, 0, 0, 0.45)); transition: transform 0.5s var(--spring); }
+.card:hover .art-mark { transform: translateY(-4px) rotate(-3deg) scale(1.06); }
+@media (max-width: 700px) { .art-mark { width: 30%; top: 36%; } }

@@ -77,11 +77,13 @@ const pdir = (id) => `images/projects/${id}`;
 const shotUrl = (id, i, small) => `${pdir(id)}/${i + 1}${small ? '-sm' : ''}.webp`;
 const isPhone = (s) => /phone|mobile/i.test(s.src);
 const hasShots = (p) => (p.shots || []).length > 0;
+/** The project's logo: its own (built to logo.webp) or a drawn one from images/logos/. */
+const logoSrc = (p) => p.media?.mark || (p.media?.logo ? `${pdir(p.id)}/logo.webp` : '');
 
 function art(p, cls = '') {
   if (!hasShots(p)) {
     return `<span class="art ${cls}" style="--g:${p.gradient}">
-      <span class="art-big" aria-hidden="true">${icon(p.icon, 96, 1.4)}</span>
+      ${logoSrc(p) ? `<img class="art-mark" src="${logoSrc(p)}" alt="" loading="lazy" decoding="async">` : `<span class="art-big" aria-hidden="true">${icon(p.icon, 96, 1.4)}</span>`}
       <span class="badge">${esc(shortStatus(p))}</span>
       <span class="art-title">${esc(p.name)}</span>
     </span>`;
@@ -92,7 +94,7 @@ function art(p, cls = '') {
     <img class="art-img${isPhone(p.shots[i]) ? ' phone' : ''}" src="${shotUrl(p.id, i, true)}" alt="" loading="lazy" decoding="async">
     <span class="badge">${esc(shortStatus(p))}</span>
     <span class="art-foot">
-      ${p.media?.logo ? `<img class="art-logo" src="${pdir(p.id)}/logo.webp" alt="" loading="lazy" decoding="async">` : ''}
+      ${logoSrc(p) ? `<img class="art-logo" src="${logoSrc(p)}" alt="" loading="lazy" decoding="async">` : ''}
       <span class="art-title">${esc(p.name)}</span>
     </span>
   </span>`;
@@ -151,8 +153,8 @@ function logoCard(p) {
   const m = p.media || {};
   const mark = m.wordmark
     ? `<img class="lc-word" src="${pdir(p.id)}/wordmark.webp" alt="" loading="lazy" decoding="async">`
-    : m.logo
-      ? `<img class="lc-logo" src="${pdir(p.id)}/logo.webp" alt="" loading="lazy" decoding="async"><span class="lc-name">${esc(p.name)}</span>`
+    : logoSrc(p)
+      ? `<img class="lc-logo" src="${logoSrc(p)}" alt="" loading="lazy" decoding="async"><span class="lc-name">${esc(p.name)}</span>`
       : `<span class="lc-icon" style="background:${p.gradient}">${icon(p.icon, 56, 1.6)}</span><span class="lc-name">${esc(p.name)}</span>`;
   return `<a class="card poster logo-card" href="#projects/${p.id}" data-id="${p.id}" style="--g:${p.gradient}" aria-label="${esc(p.name)}: ${esc(p.tagline)}">
     <span class="lc-glow" aria-hidden="true"></span>
@@ -185,7 +187,7 @@ const ROWS = {
         ? `<li><a class="card build" href="#builds/${b.id}" aria-label="${esc(b.name)}${b.note ? `, ${esc(b.note)}` : ''}">${art(asProject(b, i))}</a></li>`
         : `<li><a class="card build" href="${b.href}" ${ext} aria-label="${esc(b.name)}${b.note ? `, ${esc(b.note)}` : ''} (opens in a new tab)">
           <span class="art" style="--g:${BUILD_ART[i % BUILD_ART.length]}">
-            <span class="art-big" aria-hidden="true">${icon('arrow-up-right', 96, 1.4)}</span>
+            ${b.media?.mark ? `<img class="art-mark" src="${b.media.mark}" alt="" loading="lazy" decoding="async">` : `<span class="art-big" aria-hidden="true">${icon('arrow-up-right', 96, 1.4)}</span>`}
             ${b.note ? `<span class="badge">${esc(b.note)}</span>` : ''}
             <span class="art-title">${esc(b.name)}</span>
           </span></a></li>`).join(''))}
@@ -359,7 +361,7 @@ function cover(p) {
     ? `<img class="m-cover" src="${shotUrl(p.id, 0)}" alt="" decoding="async">`
     : `<span class="m-icon" aria-hidden="true">${icon(p.icon, 220, 1.1)}</span>`;
 }
-const logoTag = (p) => (p.media?.logo ? `<img class="m-logo" src="${pdir(p.id)}/logo.webp" alt="" width="56" height="56">` : '');
+const logoTag = (p) => (logoSrc(p) ? `<img class="m-logo" src="${logoSrc(p)}" alt="" width="56" height="56">` : '');
 
 function gallery(p) {
   if (!hasShots(p)) return '';

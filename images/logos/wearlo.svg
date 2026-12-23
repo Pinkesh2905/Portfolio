@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128" role="img" aria-label="Wearlo logo">
+  <defs>
+    <linearGradient id="g" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#0f766e"/><stop offset="1" stop-color="#2563eb"/></linearGradient>
+    <linearGradient id="h" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fff" stop-opacity=".28"/><stop offset=".5" stop-color="#fff" stop-opacity="0"/></linearGradient>
+  </defs>
+  <rect width="128" height="128" rx="30" fill="url(#g)"/>
+  <rect x="1.5" y="1.5" width="125" height="125" rx="28.5" fill="url(#h)" stroke="#fff" stroke-opacity=".22" stroke-width="3"/>
+  <g stroke="#fff" stroke-width="7" stroke-linecap="round" stroke-linejoin="round" fill="none">
+    <path d="M64 54 V48 C64 42 74 41 74 32 C74 26 69 22 64 22 C59 22 55 25 54.5 30"/>
+    <path d="M64 54 L25 84 C21 87 23 92 28 92 H100 C105 92 107 87 103 84 Z"/>
+  </g>
+</svg>
