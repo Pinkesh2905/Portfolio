@@ -19,7 +19,8 @@
  * which writes small WebP copies to images/projects/<id>/ (the site only loads those).
  * The first shot is the project's cover; `poster` picks the shot used on tall cards.
  * @typedef {{ src: string, caption: string }} Shot
- * @typedef {{ logo?: string, wordmark?: string, poster?: number, note?: string }} Media
+ * `mark` is a ready-made SVG logo served as is (images/logos/), for projects without a logo of their own.
+ * @typedef {{ logo?: string, wordmark?: string, mark?: string, poster?: number, note?: string }} Media
  * @typedef {{ group: string, items: string[] }} SkillGroup
  */
 
@@ -143,6 +144,7 @@ export const projects = [
     result: 'In use by several clients.',
     tools: ['Python', 'MySQL', 'TallyPrime', 'Claude'],
     builtWithClaudeCode: true,
+    media: { mark: 'images/logos/ai-data-assistants.svg' },
     shots: [],
     links: [],
   },
@@ -195,8 +197,25 @@ export const projects = [
     did: 'Checked what was running on the MySQL server. The same heavy queries were firing many times at once, key tables had no indexes, and Looker caching was off.',
     result: 'Recommended adding indexes, enabling Looker caching and reducing duplicate queries.',
     tools: ['MySQL (AWS RDS)', 'Looker Studio'],
+    media: { mark: 'images/logos/slow-dashboards.svg' },
     shots: [],
     links: [],
+  },
+  {
+    id: 'nemo',
+    name: "Pinkesh's Nemo",
+    tagline: 'Personal AI agent on NVIDIA Nemotron',
+    featured: false,
+    status: 'Personal project · In progress',
+    icon: 'terminal',
+    gradient: 'linear-gradient(135deg,#facc15,#f97316)',
+    summary:
+      'Personal AI agent that runs locally on a Windows laptop, built on NVIDIA Nemotron. It works from a local web app or the command line, uses MCP tools and drives a signed-in Chrome profile with Playwright for Clappia and Vezapp tasks. Read-only by default; it asks before any file write, command or risky click.',
+    tools: ['Python', 'FastAPI', 'MCP', 'NVIDIA Nemotron', 'Playwright'],
+    builtWithClaudeCode: true,
+    media: { mark: 'images/logos/nemo.svg' },
+    shots: [],
+    links: [{ label: 'GitHub', href: 'https://github.com/Pinkesh2905/pinkeshs-nemo' }],
   },
   {
     id: 'ipl-win-predictor',
@@ -208,6 +227,7 @@ export const projects = [
     gradient: 'linear-gradient(135deg,#3b82f6,#06b6d4)',
     summary: 'Live win chance for the chasing team and a projected first-innings total, built from ball-by-ball T20 data across five leagues, including the IPL. Started as an IPL win predictor.',
     tools: ['Python', 'Pandas', 'Scikit-learn', 'FastAPI'],
+    media: { mark: 'images/logos/ipl-win-predictor.svg' },
     shots: [],
     links: [
       { label: 'Live', href: 'https://gamecastai.vercel.app/' },
@@ -226,6 +246,7 @@ export const projects = [
     summary:
       'Predicts house prices from property details such as area, bedrooms, bathrooms and location.',
     tools: ['Python', 'Scikit-learn', 'Streamlit'],
+    media: { mark: 'images/logos/housevue.svg' },
     shots: [],
     links: [
       { label: 'Live', href: 'https://pinkesh-housevue.streamlit.app/' },
@@ -243,6 +264,7 @@ export const projects = [
     summary:
       'Order, inventory, payment and delivery system used daily by the store, with sales and payment reports. Built with Django using AI coding tools (Claude Code, Antigravity), and each feature was tested with the store owner before handover.',
     tools: ['Django', 'PostgreSQL'],
+    media: { mark: 'images/logos/home-art-furniture.svg' },
     shots: [],
     links: [{ label: 'GitHub', href: 'https://github.com/Pinkesh2905/HomeArtFurniture' }],
   },
@@ -295,9 +317,9 @@ export const moreBuilds = [
       { src: 'media/projects/aura/screenshots/aura-login-desktop.png', caption: 'Sign in with Spotify or email' },
     ],
   },
-  { name: 'Wearlo', note: 'Digital closet', href: 'https://wearlo.vercel.app/' },
-  { name: 'EatZy', href: 'https://eatzy-eight.vercel.app/home' },
-  { name: 'SRDC', href: 'https://github.com/Pinkesh2905/SRDC' },
+  { name: 'Wearlo', note: 'Digital closet', href: 'https://wearlo.vercel.app/', media: { mark: 'images/logos/wearlo.svg' } },
+  { name: 'EatZy', href: 'https://eatzy-eight.vercel.app/home', media: { mark: 'images/logos/eatzy.svg' } },
+  { name: 'SRDC', href: 'https://github.com/Pinkesh2905/SRDC', media: { mark: 'images/logos/srdc.svg' } },
 ];
 
 /** @type {SkillGroup[]} */

@@ -2,7 +2,7 @@
 // project "titles", hover previews and a detail dialog. All words come from content.js.
 import * as C from './content.js';
 import { ICONS, BRAND } from './icons.js';
-import { tudum, swoosh, soundOn, setSound } from './sound.js';
+import { swoosh, soundOn, setSound } from './sound.js';
 import { playIntro, wordmark } from './intro.js';
 import { heroHTML, glanceHTML, wireHero, heroBackground } from './hero.js';
 import { initMotion, refreshMotion, scrollToTarget, stopScroll, startScroll } from './motion.js';
@@ -36,9 +36,9 @@ const store = {
 
 /* ── profiles: who is viewing decides what comes first ───── */
 const PROFILES = [
-  { id: 'recruiter', label: 'Recruiter', icon: 'briefcase', g: 'linear-gradient(140deg,#ff6a7f,#b3123f)', picks: 'Top picks for recruiters',
+  { id: 'recruiter', label: 'Recruiter', icon: 'briefcase', g: 'linear-gradient(140deg,#ff6a7f,#b3123f)', picks: 'Featured projects',
     rows: ['featured', 'experience', 'skills', 'projects', 'education', 'builds'] },
-  { id: 'developer', label: 'Developer', icon: 'terminal', g: 'linear-gradient(140deg,#4cc3ff,#4338ca)', picks: 'Top picks for developers',
+  { id: 'developer', label: 'Developer', icon: 'terminal', g: 'linear-gradient(140deg,#4cc3ff,#4338ca)', picks: 'Featured projects',
     rows: ['featured', 'projects', 'builds', 'skills', 'experience', 'education'] },
   { id: 'guest', label: 'Just browsing', icon: 'user', g: 'linear-gradient(140deg,#fbbf24,#ea580c)', picks: 'Featured work',
     rows: ['featured', 'projects', 'experience', 'skills', 'education', 'builds'] },
@@ -77,11 +77,13 @@ const pdir = (id) => `images/projects/${id}`;
 const shotUrl = (id, i, small) => `${pdir(id)}/${i + 1}${small ? '-sm' : ''}.webp`;
 const isPhone = (s) => /phone|mobile/i.test(s.src);
 const hasShots = (p) => (p.shots || []).length > 0;
+/** The project's logo: its own (built to logo.webp) or a drawn one from images/logos/. */
+const logoSrc = (p) => p.media?.mark || (p.media?.logo ? `${pdir(p.id)}/logo.webp` : '');
 
 function art(p, cls = '') {
   if (!hasShots(p)) {
     return `<span class="art ${cls}" style="--g:${p.gradient}">
-      <span class="art-big" aria-hidden="true">${icon(p.icon, 96, 1.4)}</span>
+      ${logoSrc(p) ? `<img class="art-mark" src="${logoSrc(p)}" alt="" loading="lazy" decoding="async">` : `<span class="art-big" aria-hidden="true">${icon(p.icon, 96, 1.4)}</span>`}
       <span class="badge">${esc(shortStatus(p))}</span>
       <span class="art-title">${esc(p.name)}</span>
     </span>`;
@@ -92,7 +94,7 @@ function art(p, cls = '') {
     <img class="art-img${isPhone(p.shots[i]) ? ' phone' : ''}" src="${shotUrl(p.id, i, true)}" alt="" loading="lazy" decoding="async">
     <span class="badge">${esc(shortStatus(p))}</span>
     <span class="art-foot">
-      ${p.media?.logo ? `<img class="art-logo" src="${pdir(p.id)}/logo.webp" alt="" loading="lazy" decoding="async">` : ''}
+      ${logoSrc(p) ? `<img class="art-logo" src="${logoSrc(p)}" alt="" loading="lazy" decoding="async">` : ''}
       <span class="art-title">${esc(p.name)}</span>
     </span>
   </span>`;
@@ -129,35 +131,17 @@ function watchSections() {
 let secWatch = null;
 
 function renderHeader() {
-  const p = prof();
   $('#top').innerHTML = `
     <a class="logo" href="./" data-home aria-label="${esc(identity.name)}, home">${wordmark()}</a>
     <nav class="nav" aria-label="Sections">${NAV.map(([id, l]) => `<a href="#${id}" data-sec="${id}"${id === activeSec ? ' class="on" aria-current="true"' : ''}>${l}</a>`).join('')}</nav>
     <span class="grow"></span>
     <button class="ib" type="button" data-spotlight aria-label="Search (Ctrl or Command K)">${icon('search', 20)}</button>
-    <button class="ib" type="button" id="snd" aria-label="Sound" aria-pressed="${soundOn()}">${icon(soundOn() ? 'volume-2' : 'volume-x', 20)}</button>
-    <a class="talk" href="#contact">Let's talk ${icon('arrow-up-right', 16)}</a>
-    <div class="who">
-      <button class="who-btn" type="button" id="who-btn" aria-haspopup="true" aria-expanded="false" aria-label="Viewing as ${esc(p.label)}. Switch profile">
-        <span class="tile sm" style="background:${p.g}">${icon(p.icon, 16)}</span>${icon('chevron-down', 16)}
-      </button>
-      <div class="menu" id="who-menu" hidden>
-        <p class="menu-h">Viewing as</p>
-        ${PROFILES.map((x) => `<button type="button" data-profile="${x.id}" aria-current="${x.id === p.id}"><span class="tile sm" style="background:${x.g}">${icon(x.icon, 16)}</span>${esc(x.label)}</button>`).join('')}
-        <hr>
-        <a href="os.html">${icon('layout-grid', 16)} Classic OS view</a>
-        <a href="${identity.simple}">${icon('list', 16)} Simple view</a>
-      </div>
-    </div>`;
+    <a class="talk" href="#contact">Let's talk ${icon('arrow-up-right', 16)}</a>`;
 }
 
 /* ── rows ────────────────────────────────────────────────── */
-const track = (inner) => `
-  <div class="track-wrap">
-    <button class="arrow prev" type="button" data-dir="-1" aria-label="Scroll back" tabindex="-1" disabled>${icon('chevron-left', 28)}</button>
-    <ul class="track">${inner}</ul>
-    <button class="arrow next" type="button" data-dir="1" aria-label="Scroll forward" tabindex="-1">${icon('chevron-right', 28)}</button>
-  </div>`;
+// projects sit in a plain grid, so every card is visible without scrolling sideways
+const track = (inner) => `<ul class="track grid">${inner}</ul>`;
 
 const BUILD_ART = [
   'linear-gradient(135deg,#be185d,#7c3aed)', 'linear-gradient(135deg,#0f766e,#2563eb)',
@@ -169,8 +153,8 @@ function logoCard(p) {
   const m = p.media || {};
   const mark = m.wordmark
     ? `<img class="lc-word" src="${pdir(p.id)}/wordmark.webp" alt="" loading="lazy" decoding="async">`
-    : m.logo
-      ? `<img class="lc-logo" src="${pdir(p.id)}/logo.webp" alt="" loading="lazy" decoding="async"><span class="lc-name">${esc(p.name)}</span>`
+    : logoSrc(p)
+      ? `<img class="lc-logo" src="${logoSrc(p)}" alt="" loading="lazy" decoding="async"><span class="lc-name">${esc(p.name)}</span>`
       : `<span class="lc-icon" style="background:${p.gradient}">${icon(p.icon, 56, 1.6)}</span><span class="lc-name">${esc(p.name)}</span>`;
   return `<a class="card poster logo-card" href="#projects/${p.id}" data-id="${p.id}" style="--g:${p.gradient}" aria-label="${esc(p.name)}: ${esc(p.tagline)}">
     <span class="lc-glow" aria-hidden="true"></span>
@@ -187,7 +171,7 @@ const ROWS = {
   featured: () => `
     <section class="row rv" id="projects" aria-labelledby="t-featured">
       <h2 class="row-title" data-split id="t-featured">${esc(prof().picks)}</h2>
-      ${track(featured.map((p, i) => `<li class="rank"><span class="num" aria-hidden="true">${i + 1}</span>${logoCard(p)}</li>`).join(''))}
+      ${track(featured.map((p) => `<li>${logoCard(p)}</li>`).join(''))}
     </section>`,
 
   projects: () => `
@@ -203,7 +187,7 @@ const ROWS = {
         ? `<li><a class="card build" href="#builds/${b.id}" aria-label="${esc(b.name)}${b.note ? `, ${esc(b.note)}` : ''}">${art(asProject(b, i))}</a></li>`
         : `<li><a class="card build" href="${b.href}" ${ext} aria-label="${esc(b.name)}${b.note ? `, ${esc(b.note)}` : ''} (opens in a new tab)">
           <span class="art" style="--g:${BUILD_ART[i % BUILD_ART.length]}">
-            <span class="art-big" aria-hidden="true">${icon('arrow-up-right', 96, 1.4)}</span>
+            ${b.media?.mark ? `<img class="art-mark" src="${b.media.mark}" alt="" loading="lazy" decoding="async">` : `<span class="art-big" aria-hidden="true">${icon('arrow-up-right', 96, 1.4)}</span>`}
             ${b.note ? `<span class="badge">${esc(b.note)}</span>` : ''}
             <span class="art-title">${esc(b.name)}</span>
           </span></a></li>`).join(''))}
@@ -261,14 +245,6 @@ function contact() {
     </section>`;
 }
 
-/* ── marquee bands ───────────────────────────────────────── */
-function marquee(items, dir, cls = '') {
-  const run = items.map((t) => `<span>${esc(t)}</span><b aria-hidden="true">✦</b>`).join('');
-  return `<div class="marquee ${cls}" data-dir="${dir}" aria-hidden="true"><div class="mq-inner"><div>${run}</div><div>${run}</div></div></div>`;
-}
-// the band repeats the hero's short tool list, so a recruiter reads it in one pass
-const skillWords = () => [...new Set(identity.tools)];
-
 let renderedPicks = '';
 function render() {
   renderedPicks = prof().picks;
@@ -279,9 +255,7 @@ function render() {
   }
   $('#rows').innerHTML =
     glanceHTML({ icon, brand, ext }) +
-    marquee(skillWords(), -1, 'band-red') +
     prof().rows.map((r) => ROWS[r]()).join('') +
-    marquee([identity.statusLong], 1, 'band-outline') +
     contact();
   $('#foot').innerHTML = `
     <span class="logo sm" aria-hidden="true">${wordmark()}</span>
@@ -387,7 +361,7 @@ function cover(p) {
     ? `<img class="m-cover" src="${shotUrl(p.id, 0)}" alt="" decoding="async">`
     : `<span class="m-icon" aria-hidden="true">${icon(p.icon, 220, 1.1)}</span>`;
 }
-const logoTag = (p) => (p.media?.logo ? `<img class="m-logo" src="${pdir(p.id)}/logo.webp" alt="" width="56" height="56">` : '');
+const logoTag = (p) => (logoSrc(p) ? `<img class="m-logo" src="${logoSrc(p)}" alt="" width="56" height="56">` : '');
 
 function gallery(p) {
   if (!hasShots(p)) return '';
@@ -860,38 +834,14 @@ function enter(id, gate) {
 }
 
 /* ── global events ───────────────────────────────────────── */
-function closeMenu(refocus) {
-  const menu = $('#who-menu');
-  if (!menu || menu.hidden) return false;
-  menu.hidden = true;
-  $('#who-btn').setAttribute('aria-expanded', 'false');
-  if (refocus) $('#who-btn').focus();
-  return true;
-}
-
 document.addEventListener('click', (ev) => {
   const t = ev.target;
   const copy = t.closest('[data-copy]');
   if (copy) return copyText(copy.dataset.copy);
   if (t.closest('[data-spotlight]')) return openSpotlight();
 
-  if (t.closest('#snd')) {
-    const on = !soundOn();
-    setSound(on);
-    renderHeader();
-    $('#snd').focus();
-    if (on) tudum();
-    return;
-  }
-  if (t.closest('#who-btn')) {
-    const menu = $('#who-menu');
-    menu.hidden = !menu.hidden;
-    $('#who-btn').setAttribute('aria-expanded', String(!menu.hidden));
-    return;
-  }
   const pick = t.closest('[data-profile]');
   if (pick) return setProfile(pick.dataset.profile);
-  if (!t.closest('#who-menu')) closeMenu(false);
 
   const arrow = t.closest('.arrow');
   if (arrow) {
@@ -955,7 +905,6 @@ document.addEventListener('keydown', (ev) => {
     return openSpotlight();
   }
   if (ev.key === 'Escape') {
-    if (closeMenu(true)) return;
     if (modal) { ev.preventDefault(); closeModal(); }
     return;
   }
@@ -975,7 +924,7 @@ addEventListener('hashchange', () => route());
 
 /* ── boot ────────────────────────────────────────────────── */
 // Content first: every visit opens straight on the hero, in the Recruiter view unless the
-// visitor picked another profile (header menu). No sound plays until the visitor asks for it.
+// visitor picked another one in the ?intro picker. No sound plays until the visitor asks for it.
 // The red P intro and the "Who's viewing?" picker still play with ?intro in the address.
 $('#main').tabIndex = -1;
 const deepLink = !!location.hash;

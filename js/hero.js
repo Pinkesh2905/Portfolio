@@ -41,9 +41,9 @@ export function heroHTML({ icon }) {
       <p class="hc-roles">${id.roles.map((r) => `<span>${esc(r)}</span>`).join('<i aria-hidden="true"></i>')}</p>
       <p class="hc-intro">${intro}</p>
       ${id.proof?.length ? `<ul class="hc-proof" aria-label="Proof">${id.proof.map((t) => `<li>${icon('check', 15)}<span>${esc(t)}</span></li>`).join('')}</ul>` : ''}
-      <a class="hc-play" href="#glance" aria-label="Press play: scroll to the next section">
-        <span class="hp-btn" aria-hidden="true">${icon('play', 22)}</span>
-        <span class="hp-txt" aria-hidden="true"><b>Press play</b><small>Start the tour</small></span>
+      <a class="hc-play" href="#projects" aria-label="See my work: go to my projects">
+        <span class="hp-btn" aria-hidden="true">${icon('chevron-down', 24)}</span>
+        <span class="hp-txt" aria-hidden="true"><b>See my work</b><small>Projects and experience</small></span>
       </a>
       <ul class="hc-tools" aria-label="Tools I use most">${id.tools.map((t, n) => `<li style="--i:${n}">${esc(t)}</li>`).join('')}</ul>
     </div>
