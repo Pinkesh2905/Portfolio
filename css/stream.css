@@ -859,10 +859,10 @@ body.ready .hc-tools li { animation: rise 0.6s var(--ease) backwards; animation-
 /* featured posters: the project's state, so the result shows before the click */
 .logo-card .lc-status { position: absolute; left: 10px; top: 10px; z-index: 1; }
 
-/* "Press play": a round red play button that rolls the page on to the next section */
+/* "See my work": a round red button that takes the visitor to the projects */
 .hc-play { display: inline-flex; align-items: center; gap: 18px; justify-self: start; margin-top: 6px; color: #fff; }
 .hp-btn { position: relative; display: grid; place-items: center; width: 68px; height: 68px; border-radius: 50%; background: var(--accent); box-shadow: 0 12px 34px rgba(242, 18, 47, 0.45), inset 0 1px 0 rgba(255, 255, 255, 0.25); transition: transform 0.4s var(--spring), background 0.2s, box-shadow 0.3s; }
-.hp-btn svg { translate: 2px 0; }
+.hp-btn svg { translate: 0 1px; }
 .hp-btn::before, .hp-btn::after { content: ""; position: absolute; inset: 0; border-radius: 50%; border: 1.5px solid rgba(255, 60, 85, 0.7); animation: hp-ring 2.6s cubic-bezier(0.2, 0.6, 0.3, 1) infinite; }
 .hp-btn::after { animation-delay: 1.3s; }
 @keyframes hp-ring { 0% { opacity: 0.9; transform: scale(1); } 100% { opacity: 0; transform: scale(1.75); } }
@@ -914,4 +914,14 @@ body.ready .hc-play { animation-delay: 0.6s; }
   body.locked .top { transform: none; opacity: 0; }
   body.ready .me-ring circle { animation: ring-draw 1.6s ease 0.6s forwards; }
   .hp-btn::before, .hp-btn::after { animation: none; opacity: 0; }
+}
+
+/* project rows as a plain grid: every card visible at once, no sideways scrolling */
+.track.grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 240px), 1fr)); overflow: visible; scroll-snap-type: none; }
+.track.grid > li { min-width: 0; }
+.track.grid .card, .track.grid .card.poster, .track.grid .card.build { width: auto; }
+.track.grid .card.poster { aspect-ratio: 4 / 3; }
+@media (max-width: 700px) {
+  .track.grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; }
+  .track.grid .art-title { font-size: 17px; }
 }
