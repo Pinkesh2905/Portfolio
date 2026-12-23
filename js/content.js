@@ -210,8 +210,8 @@ export const projects = [
     icon: 'terminal',
     gradient: 'linear-gradient(135deg,#facc15,#f97316)',
     summary:
-      'Personal AI agent that runs locally on a Windows laptop, built on NVIDIA Nemotron. It works from a local web app or the command line, uses MCP tools and drives a signed-in Chrome profile with Playwright for Clappia and Vezapp tasks. Read-only by default; it asks before any file write, command or risky click.',
-    tools: ['Python', 'FastAPI', 'MCP', 'NVIDIA Nemotron', 'Playwright'],
+      'Personal AI agent that runs locally on a Windows laptop, built on NVIDIA Nemotron. From its own Chrome side panel it works in the tab that is already open, with the existing sign-in, for Clappia, Vezapp and Looker Studio tasks, and it reads Excel, Word, PDF and image files. It learns from finished tasks and saves a guide only after approval. Read-only by default; it asks before any change, new website or new folder.',
+    tools: ['Python', 'FastAPI', 'MCP', 'NVIDIA Nemotron', 'Chrome extension', 'Playwright'],
     builtWithClaudeCode: true,
     media: { mark: 'images/logos/nemo.svg' },
     shots: [],
