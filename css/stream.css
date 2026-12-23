@@ -917,7 +917,7 @@ body.ready .hc-play { animation-delay: 0.6s; }
 }
 
 /* project rows as a plain grid: every card visible at once, no sideways scrolling */
-.track.grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 240px), 1fr)); overflow: visible; scroll-snap-type: none; }
+.track.grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 240px), 1fr)); overflow: visible; scroll-snap-type: none; }
 .track.grid > li { min-width: 0; }
 .track.grid .card, .track.grid .card.poster, .track.grid .card.build { width: auto; }
 .track.grid .card.poster { aspect-ratio: 4 / 3; }
