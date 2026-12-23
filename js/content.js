@@ -202,6 +202,22 @@ export const projects = [
     links: [],
   },
   {
+    id: 'nemo',
+    name: "Pinkesh's Nemo",
+    tagline: 'Personal AI agent on NVIDIA Nemotron',
+    featured: false,
+    status: 'Personal project · In progress',
+    icon: 'terminal',
+    gradient: 'linear-gradient(135deg,#facc15,#f97316)',
+    summary:
+      'Personal AI agent that runs locally on a Windows laptop, built on NVIDIA Nemotron. It works from a local web app or the command line, uses MCP tools and drives a signed-in Chrome profile with Playwright for Clappia and Vezapp tasks. Read-only by default; it asks before any file write, command or risky click.',
+    tools: ['Python', 'FastAPI', 'MCP', 'NVIDIA Nemotron', 'Playwright'],
+    builtWithClaudeCode: true,
+    media: { mark: 'images/logos/nemo.svg' },
+    shots: [],
+    links: [{ label: 'GitHub', href: 'https://github.com/Pinkesh2905/pinkeshs-nemo' }],
+  },
+  {
     id: 'ipl-win-predictor',
     name: 'GameCastAI',
     tagline: 'T20 win probability and score projection',
